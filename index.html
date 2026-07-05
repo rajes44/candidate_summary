@@ -1,0 +1,3974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FacePrepCampus × Takshashila University — Data Dashboard</title>
+  <meta name="description" content="FacePrepCampus Analytics Dashboard — Takshashila University Villupuram. Interactive data visualizations from 6 Excel sheets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ══════════════════════════════ LOADER ══════ -->
+  <div class="loader-screen" id="loader-screen">
+    <div class="loader-bg"></div>
+    <div class="loader-content">
+      <div class="loader-logos">
+        <div class="loader-logo-badge">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="40">
+            <rect x="3" y="22" width="8" height="15" rx="2.5" fill="url(#ll1)"/>
+            <rect x="16" y="13" width="8" height="24" rx="2.5" fill="url(#ll2)"/>
+            <rect x="29" y="3" width="8" height="34" rx="2.5" fill="url(#ll3)"/>
+            <defs>
+              <linearGradient id="ll1" x1="7" y1="22" x2="7" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+              <linearGradient id="ll2" x1="20" y1="13" x2="20" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+              <linearGradient id="ll3" x1="33" y1="3" x2="33" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div class="loader-brand">
+        <span class="loader-name">FacePrepCampus</span>
+        <span class="loader-x">×</span>
+        <span class="loader-uni">Takshashila University</span>
+      </div>
+      <div class="loader-location">Villupuram, Tamil Nadu</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill" id="loader-bar-fill"></div>
+        </div>
+        <div class="loader-percent" id="loader-percent">0%</div>
+      </div>
+      <div class="loader-status" id="loader-status">Initializing dashboards...</div>
+    </div>
+  </div>
+  <!-- ══════════════════════════════════════════ NAV ══════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="18" width="6" height="12" rx="2" fill="url(#g1)"/>
+            <rect x="13" y="10" width="6" height="20" rx="2" fill="url(#g2)"/>
+            <rect x="24" y="2" width="6" height="28" rx="2" fill="url(#g3)"/>
+            <defs>
+              <linearGradient id="g1" x1="5" y1="18" x2="5" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="16" y1="10" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="27" y1="2" x2="27" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34d399"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-text">FacePrepCampus</span>
+          <span class="logo-subtext">× Takshashila University</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overview" class="nav-link">Overview</a></li>
+        <li><a href="#sheets" class="nav-link">Dashboards</a></li>
+        <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+      </ul>
+      <a href="#sheets" class="btn btn-nav" id="nav-cta">Explore Data</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <!-- ══════════════════════════════════════════ HERO ══════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-canvas" id="hero-bg-canvas"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-animate="fade-up">
+        <span class="badge-dot"></span>
+        <span>Analytics Dashboard · Villupuram</span>
+      </div>
+      <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+        FacePrepCampus
+        <span class="hero-gradient-text">Data Analytics</span>
+        Dashboard
+      </h1>
+      <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+        Powered by <strong>Takshashila University, Villupuram</strong> — Six powerful dashboards
+        crafted from real Excel data, revealing patterns, trends, and insights at a glance.
+      </p>
+      <div class="hero-actions" data-animate="fade-up" data-delay="300">
+        <a href="#sheets" class="btn btn-primary" id="hero-cta-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Explore Dashboards
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- ══════════════════════════════════════ OVERVIEW ══════ -->
+  <section class="overview" id="overview">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Live Report · From the Results Workbook</span>
+        <h2 class="section-title">Assessment Program<br/>Data Analysis</h2>
+        <p class="section-desc">52 candidates · 6 assessments · 16 Jun – 30 Jun 2026. Every figure below is pulled directly from the FacePrepCampus results workbook for Takshashila University, Villupuram.</p>
+      </div>
+
+      <div class="kpi-grid" data-animate="fade-up" data-delay="50">
+        <div class="kpi-card">
+          <div class="kpi-icon icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="kpi-value"><span class="stat-number" data-count="52">0</span></div>
+          <div class="kpi-label">Candidates Assessed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4"/><path d="M9 12h6M9 16h6"/></svg></div>
+          <div class="kpi-value"><span class="stat-number" data-count="312">0</span></div>
+          <div class="kpi-label">Total Attempts Across 6 Tests</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div class="kpi-value"><span class="stat-number" data-count="55.8" data-decimals="1">0</span><span class="kpi-suffix">%</span></div>
+          <div class="kpi-label">Overall Completion Rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="kpi-value"><span class="stat-number" data-count="37.4" data-decimals="1">0</span><span class="kpi-suffix">%</span></div>
+          <div class="kpi-label">Average Score (All Attempts)</div>
+        </div>
+      </div>
+
+      <div class="chart-panel" data-animate="fade-up" data-delay="100">
+        <div class="chart-panel-header">
+          <h3 class="chart-panel-title">Completion Rate vs. Average Score — By Test</h3>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--blue)"></i>Completion Rate</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--indigo)"></i>Avg Score</span>
+          </div>
+        </div>
+        <div class="test-compare-chart">
+          <div class="tc-row">
+            <div class="tc-label">Test 1<span class="tc-sub">Python · 16 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:67.3%"></div></div>
+                <span class="tc-bar-val">67.3%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:56.3%"></div></div>
+                <span class="tc-bar-val">56.3%</span>
+              </div>
+            </div>
+          </div>
+          <div class="tc-row">
+            <div class="tc-label">Test 2<span class="tc-sub">Python · 17 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:67.3%"></div></div>
+                <span class="tc-bar-val">67.3%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:23.9%"></div></div>
+                <span class="tc-bar-val">23.9%</span>
+              </div>
+            </div>
+          </div>
+          <div class="tc-row">
+            <div class="tc-label">Test 3<span class="tc-sub">Python · 23 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:57.7%"></div></div>
+                <span class="tc-bar-val">57.7%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:30.4%"></div></div>
+                <span class="tc-bar-val">30.4%</span>
+              </div>
+            </div>
+          </div>
+          <div class="tc-row">
+            <div class="tc-label">Test 4<span class="tc-sub">Progress Assessment III · 25 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:42.3%"></div></div>
+                <span class="tc-bar-val">42.3%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:37.6%"></div></div>
+                <span class="tc-bar-val">37.6%</span>
+              </div>
+            </div>
+          </div>
+          <div class="tc-row">
+            <div class="tc-label">Test 5<span class="tc-sub">Python · 29 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:42.3%"></div></div>
+                <span class="tc-bar-val">42.3%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:48.4%"></div></div>
+                <span class="tc-bar-val">48.4%</span>
+              </div>
+            </div>
+          </div>
+          <div class="tc-row">
+            <div class="tc-label">Test 6<span class="tc-sub">Python · 30 Jun</span></div>
+            <div class="tc-bars">
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill completion" style="--w:57.7%"></div></div>
+                <span class="tc-bar-val">57.7%</span>
+              </div>
+              <div class="tc-bar-line">
+                <div class="tc-bar-track"><div class="tc-bar-fill avgscore" style="--w:28.1%"></div></div>
+                <span class="tc-bar-val">28.1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-row-2">
+        <div class="chart-panel" data-animate="fade-up" data-delay="150">
+          <div class="chart-panel-header"><h3 class="chart-panel-title">Score Distribution</h3></div>
+          <p class="chart-panel-note">All finished attempts, combined (173 of 174 categorized)</p>
+          <div class="hist-bars">
+          <div class="hist-col">
+            <div class="hist-bar-track"><div class="hist-bar-fill" style="--h:85.2%;background:#f87171"></div></div>
+            <div class="hist-count">52</div>
+            <div class="hist-label">0-20</div>
+          </div>
+          <div class="hist-col">
+            <div class="hist-bar-track"><div class="hist-bar-fill" style="--h:100.0%;background:#f59e0b"></div></div>
+            <div class="hist-count">61</div>
+            <div class="hist-label">21-40</div>
+          </div>
+          <div class="hist-col">
+            <div class="hist-bar-track"><div class="hist-bar-fill" style="--h:41.0%;background:#38bdf8"></div></div>
+            <div class="hist-count">25</div>
+            <div class="hist-label">41-60</div>
+          </div>
+          <div class="hist-col">
+            <div class="hist-bar-track"><div class="hist-bar-fill" style="--h:52.5%;background:#818cf8"></div></div>
+            <div class="hist-count">32</div>
+            <div class="hist-label">61-80</div>
+          </div>
+          <div class="hist-col">
+            <div class="hist-bar-track"><div class="hist-bar-fill" style="--h:4.9%;background:#34d399"></div></div>
+            <div class="hist-count">3</div>
+            <div class="hist-label">81-100</div>
+          </div>
+          </div>
+        </div>
+        <div class="chart-panel" data-animate="fade-up" data-delay="200">
+          <div class="chart-panel-header"><h3 class="chart-panel-title">Status Split</h3></div>
+          <div class="donut-wrap">
+            <div class="donut" style="--pct:55.8%">
+              <div class="donut-center">
+                <span class="donut-center-value">55.8%</span>
+                <span class="donut-center-label">Finished</span>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <span class="legend-item"><i class="legend-dot" style="background:var(--green)"></i>Finished — 174 attempts</span>
+              <span class="legend-item"><i class="legend-dot" style="background:rgba(255,255,255,0.1)"></i>Not Started — 138 attempts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ SHEETS ══════ -->
+  <section class="sheets" id="sheets">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Dashboard Previews</span>
+        <h2 class="section-title">Six Dashboards.<br/>One Unified View.</h2>
+        <p class="section-desc">Each dashboard dives deep into a specific dataset — coming to life with your real Excel data.</p>
+      </div>
+      <div class="sheets-grid">
+        <div class="sheet-card" data-animate="fade-up" data-delay="50" id="sheet-card-1">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">01</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#38bdf8;--icon-bg:rgba(56,189,248,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 1 <span class="sheet-title-sub">Python · Sent 16 Jun</span></h3>
+          <p class="sheet-desc">35 of 52 candidates finished this assessment, 17 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">67.3%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">56.3%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">69.1%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:67.3%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-1">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="sheet-card" data-animate="fade-up" data-delay="100" id="sheet-card-2">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">02</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#818cf8;--icon-bg:rgba(129,140,248,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 2 <span class="sheet-title-sub">Python · Sent 17 Jun</span></h3>
+          <p class="sheet-desc">35 of 52 candidates finished this assessment, 17 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">67.3%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">23.9%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">62.0%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:67.3%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-2">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="sheet-card" data-animate="fade-up" data-delay="150" id="sheet-card-3">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">03</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#f59e0b;--icon-bg:rgba(245,158,11,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 3 <span class="sheet-title-sub">Python · Sent 23 Jun</span></h3>
+          <p class="sheet-desc">30 of 52 candidates finished this assessment, 22 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">57.7%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">30.4%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">68.0%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:57.7%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-3">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="sheet-card" data-animate="fade-up" data-delay="200" id="sheet-card-4">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">04</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#34d399;--icon-bg:rgba(52,211,153,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 4 <span class="sheet-title-sub">Progress Assessment III · Sent 25 Jun</span></h3>
+          <p class="sheet-desc">22 of 52 candidates finished this assessment, 30 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">42.3%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">37.6%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">70.0%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:42.3%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-4">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="sheet-card" data-animate="fade-up" data-delay="250" id="sheet-card-5">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">05</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#f472b6;--icon-bg:rgba(244,114,182,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 5 <span class="sheet-title-sub">Python · Sent 29 Jun</span></h3>
+          <p class="sheet-desc">22 of 52 candidates finished this assessment, 30 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">42.3%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">48.4%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">96.0%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:42.3%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-5">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="sheet-card" data-animate="fade-up" data-delay="300" id="sheet-card-6">
+          <div class="sheet-card-glow"></div>
+          <div class="sheet-card-top">
+            <div class="sheet-number">06</div>
+            <div class="sheet-status live"><span class="status-dot"></span>Live Data</div>
+          </div>
+          <div class="sheet-icon-wrap" style="--icon-color:#2dd4bf;--icon-bg:rgba(45,212,191,0.1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="sheet-title">Test 6 <span class="sheet-title-sub">Python · Sent 30 Jun</span></h3>
+          <p class="sheet-desc">30 of 52 candidates finished this assessment, 22 did not start.</p>
+          <div class="sheet-stats-row">
+            <div class="sheet-stat"><span class="ss-val">57.7%</span><span class="ss-lbl">Completion</span></div>
+            <div class="sheet-stat"><span class="ss-val">28.1%</span><span class="ss-lbl">Avg Score</span></div>
+            <div class="sheet-stat"><span class="ss-val">96.0%</span><span class="ss-lbl">Top Score</span></div>
+          </div>
+          <div class="sheet-progress">
+            <div class="sheet-progress-track"><div class="sheet-progress-fill" style="--w:57.7%"></div></div>
+          </div>
+          <button class="btn btn-ghost btn-view-results" data-modal-target="modal-test-6">
+            View Full Results
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ══════════════════════════════════════ LEADERBOARD ══════ -->
+  <section class="leaderboard" id="leaderboard">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-tag">Candidate Summary</span>
+        <h2 class="section-title">Performance Leaderboard.<br/>All 52 Candidates.</h2>
+        <p class="section-desc">Ranked by average score across every assessment each candidate attempted — straight from the Candidate Summary sheet.</p>
+      </div>
+
+      <div class="podium-row" data-animate="fade-up" data-delay="50">
+        <div class="podium-card medal-gold">
+          <div class="podium-rank">#1</div>
+          <div class="podium-email">prem005m@gmail.com</div>
+          <div class="podium-score">78.4<span>%</span></div>
+          <div class="podium-sub">3 of 6 tests completed</div>
+        </div>
+        <div class="podium-card medal-silver">
+          <div class="podium-rank">#2</div>
+          <div class="podium-email">sheikabdullah1705@gmail.com</div>
+          <div class="podium-score">69.1<span>%</span></div>
+          <div class="podium-sub">1 of 6 tests completed</div>
+        </div>
+        <div class="podium-card medal-silver">
+          <div class="podium-rank">#2</div>
+          <div class="podium-email">danidon7333@gmail.com</div>
+          <div class="podium-score">69.1<span>%</span></div>
+          <div class="podium-sub">1 of 6 tests completed</div>
+        </div>
+      </div>
+
+      <div class="lb-table-wrap" id="lb-table-wrap" data-animate="fade-up" data-delay="100">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Candidate Email</th>
+              <th>Tests Completed</th>
+              <th>Average Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="lb-row">
+              <td class="lb-rank">4</td>
+              <td class="lb-email">vishnuinfinite107@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-high" style="--w:64.8%"></div></div>
+                <span class="lb-score-val">64.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">5</td>
+              <td class="lb-email">ssshivaji18@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:55.8%"></div></div>
+                <span class="lb-score-val">55.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">6</td>
+              <td class="lb-email">thalatamilmaranm@gmail.com</td>
+              <td class="lb-tests">1 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:54.6%"></div></div>
+                <span class="lb-score-val">54.6%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">7</td>
+              <td class="lb-email">subiksha2401@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:52.3%"></div></div>
+                <span class="lb-score-val">52.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">8</td>
+              <td class="lb-email">sujithkumar0518@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:51.5%"></div></div>
+                <span class="lb-score-val">51.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">9</td>
+              <td class="lb-email">tamil01072007@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:51.1%"></div></div>
+                <span class="lb-score-val">51.1%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">10</td>
+              <td class="lb-email">gjanani135@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:50.3%"></div></div>
+                <span class="lb-score-val">50.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">11</td>
+              <td class="lb-email">keerthana.r1428@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:48.9%"></div></div>
+                <span class="lb-score-val">48.9%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">12</td>
+              <td class="lb-email">avanthiavan1975@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:48.8%"></div></div>
+                <span class="lb-score-val">48.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">13</td>
+              <td class="lb-email">dhanasriram31@gmail.com</td>
+              <td class="lb-tests">2 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:48.3%"></div></div>
+                <span class="lb-score-val">48.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">14</td>
+              <td class="lb-email">ragulgobika@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:48.0%"></div></div>
+                <span class="lb-score-val">48.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row">
+              <td class="lb-rank">15</td>
+              <td class="lb-email">harinithiyagarajan7522@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:47.8%"></div></div>
+                <span class="lb-score-val">47.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">16</td>
+              <td class="lb-email">narayanan.7669@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:47.6%"></div></div>
+                <span class="lb-score-val">47.6%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">17</td>
+              <td class="lb-email">jaffarmalik2327@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:47.0%"></div></div>
+                <span class="lb-score-val">47.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">18</td>
+              <td class="lb-email">shariamuthu24@gmail.com</td>
+              <td class="lb-tests">2 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-mid" style="--w:44.5%"></div></div>
+                <span class="lb-score-val">44.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">19</td>
+              <td class="lb-email">dvetrivel08@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:40.6%"></div></div>
+                <span class="lb-score-val">40.6%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">20</td>
+              <td class="lb-email">deepikasutha747@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:37.9%"></div></div>
+                <span class="lb-score-val">37.9%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">21</td>
+              <td class="lb-email">parthibanp2007@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:36.8%"></div></div>
+                <span class="lb-score-val">36.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">22</td>
+              <td class="lb-email">keerthivasan98406@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:36.0%"></div></div>
+                <span class="lb-score-val">36.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">23</td>
+              <td class="lb-email">psandhiya314@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:35.3%"></div></div>
+                <span class="lb-score-val">35.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">24</td>
+              <td class="lb-email">papabharath771@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:35.0%"></div></div>
+                <span class="lb-score-val">35.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">25</td>
+              <td class="lb-email">keerthanavelu2010@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:34.4%"></div></div>
+                <span class="lb-score-val">34.4%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">26</td>
+              <td class="lb-email">tamilarasuv423@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:34.1%"></div></div>
+                <span class="lb-score-val">34.1%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">27</td>
+              <td class="lb-email">meykandanash@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:31.8%"></div></div>
+                <span class="lb-score-val">31.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">28</td>
+              <td class="lb-email">krish321epsi@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:31.5%"></div></div>
+                <span class="lb-score-val">31.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">29</td>
+              <td class="lb-email">mranbu0124@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:31.0%"></div></div>
+                <span class="lb-score-val">31.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">30</td>
+              <td class="lb-email">opaniesh691@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:30.8%"></div></div>
+                <span class="lb-score-val">30.8%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">31</td>
+              <td class="lb-email">ravichandar820@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:30.7%"></div></div>
+                <span class="lb-score-val">30.7%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">32</td>
+              <td class="lb-email">abiabima129@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:30.7%"></div></div>
+                <span class="lb-score-val">30.7%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">33</td>
+              <td class="lb-email">lokesh.8637427067@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:30.2%"></div></div>
+                <span class="lb-score-val">30.2%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">34</td>
+              <td class="lb-email">manojsundarraj90@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:28.5%"></div></div>
+                <span class="lb-score-val">28.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">35</td>
+              <td class="lb-email">aravindhvinayagam2007@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:28.5%"></div></div>
+                <span class="lb-score-val">28.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">36</td>
+              <td class="lb-email">beauty27006@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:28.0%"></div></div>
+                <span class="lb-score-val">28.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">37</td>
+              <td class="lb-email">arunarun13200012@gmail.com</td>
+              <td class="lb-tests">6 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:27.1%"></div></div>
+                <span class="lb-score-val">27.1%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">38</td>
+              <td class="lb-email">farzanakareem1107@gmail.com</td>
+              <td class="lb-tests">2 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:26.0%"></div></div>
+                <span class="lb-score-val">26.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">39</td>
+              <td class="lb-email">manojklr2006@gmail.com</td>
+              <td class="lb-tests">1 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:24.0%"></div></div>
+                <span class="lb-score-val">24.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">40</td>
+              <td class="lb-email">sasikumarp28122006@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:22.5%"></div></div>
+                <span class="lb-score-val">22.5%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">41</td>
+              <td class="lb-email">a.v.anbukumaran010607@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:22.1%"></div></div>
+                <span class="lb-score-val">22.1%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">42</td>
+              <td class="lb-email">chandruappu2007@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-low" style="--w:21.6%"></div></div>
+                <span class="lb-score-val">21.6%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">43</td>
+              <td class="lb-email">maddyrohith45@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:17.3%"></div></div>
+                <span class="lb-score-val">17.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">44</td>
+              <td class="lb-email">bharathkumard122@gmail.com</td>
+              <td class="lb-tests">3 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:15.0%"></div></div>
+                <span class="lb-score-val">15.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">45</td>
+              <td class="lb-email">jrathinam418@gmail.com</td>
+              <td class="lb-tests">5 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:13.6%"></div></div>
+                <span class="lb-score-val">13.6%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">46</td>
+              <td class="lb-email">poovarasanthalaa@gmail.com</td>
+              <td class="lb-tests">4 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:13.3%"></div></div>
+                <span class="lb-score-val">13.3%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">yasminesaburulla@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">saranjith580@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">sedhur425@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">mgtharika1@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">davitraja05@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+            <tr class="lb-row lb-row-extra">
+              <td class="lb-rank">47</td>
+              <td class="lb-email">pvselvaack@gmail.com</td>
+              <td class="lb-tests">0 / 6</td>
+              <td class="lb-score-cell">
+                <div class="lb-bar-track"><div class="lb-bar-fill tier-crit" style="--w:0.0%"></div></div>
+                <span class="lb-score-val">0.0%</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="lb-fade"></div>
+      </div>
+      <div class="lb-toggle-wrap">
+        <button class="btn btn-ghost" id="lb-toggle-btn">Show All 52 Candidates (37 more)</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="test-modal" id="modal-test-1">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 1 — Full Results</h3>
+          <p class="modal-subtitle">Python · Sent 2026-06-16 · 35 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:44:35</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:35:18</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>01:00:00</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>01:00:00</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:47:38</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:47:52</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:51:06</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:50:36</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>67 / 97</td>
+                <td class="mt-pct tier-high">69.1%</td>
+                <td>00:42:42</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>63 / 97</td>
+                <td class="mt-pct tier-high">65.0%</td>
+                <td>00:54:57</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>63 / 97</td>
+                <td class="mt-pct tier-high">65.0%</td>
+                <td>00:48:04</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 97</td>
+                <td class="mt-pct tier-high">63.9%</td>
+                <td>00:41:00</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>61 / 97</td>
+                <td class="mt-pct tier-high">62.9%</td>
+                <td>00:40:03</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>61 / 97</td>
+                <td class="mt-pct tier-high">62.9%</td>
+                <td>00:41:12</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>59 / 97</td>
+                <td class="mt-pct tier-mid">60.8%</td>
+                <td>00:52:27</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>57 / 97</td>
+                <td class="mt-pct tier-mid">58.8%</td>
+                <td>00:41:00</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>56 / 97</td>
+                <td class="mt-pct tier-mid">57.7%</td>
+                <td>00:39:15</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>55 / 97</td>
+                <td class="mt-pct tier-mid">56.7%</td>
+                <td>00:25:25</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>54 / 97</td>
+                <td class="mt-pct tier-mid">55.7%</td>
+                <td>00:39:23</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>53 / 97</td>
+                <td class="mt-pct tier-mid">54.6%</td>
+                <td>00:49:17</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>53 / 97</td>
+                <td class="mt-pct tier-mid">54.6%</td>
+                <td>00:39:14</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>53 / 97</td>
+                <td class="mt-pct tier-mid">54.6%</td>
+                <td>00:42:08</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>53 / 97</td>
+                <td class="mt-pct tier-mid">54.6%</td>
+                <td>00:40:55</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>51 / 97</td>
+                <td class="mt-pct tier-mid">52.6%</td>
+                <td>00:39:35</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>51 / 97</td>
+                <td class="mt-pct tier-mid">52.6%</td>
+                <td>00:37:18</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>49 / 97</td>
+                <td class="mt-pct tier-mid">50.5%</td>
+                <td>00:52:07</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>49 / 97</td>
+                <td class="mt-pct tier-mid">50.5%</td>
+                <td>00:39:55</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>49 / 97</td>
+                <td class="mt-pct tier-mid">50.5%</td>
+                <td>00:53:33</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>49 / 97</td>
+                <td class="mt-pct tier-mid">50.5%</td>
+                <td>00:53:13</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>49 / 97</td>
+                <td class="mt-pct tier-mid">50.5%</td>
+                <td>00:38:46</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>45 / 97</td>
+                <td class="mt-pct tier-mid">46.4%</td>
+                <td>00:44:51</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>38 / 97</td>
+                <td class="mt-pct tier-low">39.2%</td>
+                <td>00:55:32</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>33 / 97</td>
+                <td class="mt-pct tier-low">34.0%</td>
+                <td>00:40:21</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 97</td>
+                <td class="mt-pct tier-low">33.0%</td>
+                <td>00:44:10</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>9 / 97</td>
+                <td class="mt-pct tier-crit">9.3%</td>
+                <td>00:59:56</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="test-modal" id="modal-test-2">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 2 — Full Results</h3>
+          <p class="modal-subtitle">Python · Sent 2026-06-17 · 35 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:27:09</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>50 / 100</td>
+                <td class="mt-pct tier-mid">50.0%</td>
+                <td>00:31:28</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:35:23</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:44:18</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:35:08</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:33:49</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>30 / 100</td>
+                <td class="mt-pct tier-low">30.0%</td>
+                <td>00:59:40</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>28 / 100</td>
+                <td class="mt-pct tier-low">28.0%</td>
+                <td>00:39:56</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>28 / 100</td>
+                <td class="mt-pct tier-low">28.0%</td>
+                <td>00:51:07</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:58:12</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:59:42</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:57:02</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:44:21</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:59:35</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:57:50</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:46:57</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:57:05</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:45:37</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:54:55</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:49:43</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:31:40</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:46:25</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:54:47</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:33:41</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:29:45</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:59:26</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:40:15</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:53:24</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:52:36</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:49:25</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:27:15</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:43:23</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:42:59</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:51:16</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:53:59</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="test-modal" id="modal-test-3">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 3 — Full Results</h3>
+          <p class="modal-subtitle">Python · Sent 2026-06-23 · 30 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>68 / 100</td>
+                <td class="mt-pct tier-high">68.0%</td>
+                <td>00:48:01</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:40:33</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:40:03</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:39:41</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>48 / 100</td>
+                <td class="mt-pct tier-mid">48.0%</td>
+                <td>00:53:17</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>44 / 100</td>
+                <td class="mt-pct tier-mid">44.0%</td>
+                <td>00:46:16</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:50:31</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:51:16</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:46:58</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>40 / 100</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:45:09</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>36 / 100</td>
+                <td class="mt-pct tier-low">36.0%</td>
+                <td>00:55:15</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>36 / 100</td>
+                <td class="mt-pct tier-low">36.0%</td>
+                <td>00:37:01</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:42:09</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:52:03</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:31:05</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>30 / 100</td>
+                <td class="mt-pct tier-low">30.0%</td>
+                <td>00:36:46</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>28 / 100</td>
+                <td class="mt-pct tier-low">28.0%</td>
+                <td>00:52:59</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>28 / 100</td>
+                <td class="mt-pct tier-low">28.0%</td>
+                <td>00:45:30</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:53:34</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:42:21</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:38:02</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:37:15</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:47:17</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:44:01</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:24:11</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:45:50</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:47:01</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:40:07</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>4 / 100</td>
+                <td class="mt-pct tier-crit">4.0%</td>
+                <td>00:34:13</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>0 / 100</td>
+                <td class="mt-pct tier-crit">0.0%</td>
+                <td>01:00:00</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="test-modal" id="modal-test-4">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 4 — Full Results</h3>
+          <p class="modal-subtitle">Progress Assessment III · Sent 2026-06-25 · 22 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>35 / 50</td>
+                <td class="mt-pct tier-high">70.0%</td>
+                <td>00:43:16</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>35 / 50</td>
+                <td class="mt-pct tier-high">70.0%</td>
+                <td>00:18:51</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>31 / 50</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:27:31</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:25:52</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:25:51</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:23:00</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:25:32</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:27:54</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:21:05</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 50</td>
+                <td class="mt-pct tier-low">40.0%</td>
+                <td>00:19:35</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>17 / 50</td>
+                <td class="mt-pct tier-low">34.0%</td>
+                <td>00:22:36</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:36:03</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:37:20</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:38:28</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:25:21</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:28:19</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:21:42</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 50</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:12:42</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 50</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:18:50</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 50</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:23:20</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 50</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:18:05</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 50</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:16:07</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="test-modal" id="modal-test-5">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 5 — Full Results</h3>
+          <p class="modal-subtitle">Python · Sent 2026-06-29 · 22 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>96 / 100</td>
+                <td class="mt-pct tier-high">96.0%</td>
+                <td>00:38:00</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>96 / 100</td>
+                <td class="mt-pct tier-high">96.0%</td>
+                <td>00:38:23</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>73 / 100</td>
+                <td class="mt-pct tier-high">73.0%</td>
+                <td>00:42:32</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>69 / 100</td>
+                <td class="mt-pct tier-high">69.0%</td>
+                <td>00:41:35</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>66 / 100</td>
+                <td class="mt-pct tier-high">66.0%</td>
+                <td>00:30:00</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>66 / 100</td>
+                <td class="mt-pct tier-high">66.0%</td>
+                <td>00:29:12</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>65 / 100</td>
+                <td class="mt-pct tier-high">65.0%</td>
+                <td>00:31:51</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:27:24</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>50 / 100</td>
+                <td class="mt-pct tier-mid">50.0%</td>
+                <td>00:40:59</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>50 / 100</td>
+                <td class="mt-pct tier-mid">50.0%</td>
+                <td>00:22:04</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>50 / 100</td>
+                <td class="mt-pct tier-mid">50.0%</td>
+                <td>00:19:10</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>47 / 100</td>
+                <td class="mt-pct tier-mid">47.0%</td>
+                <td>00:35:27</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>46 / 100</td>
+                <td class="mt-pct tier-mid">46.0%</td>
+                <td>00:33:29</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>36 / 100</td>
+                <td class="mt-pct tier-low">36.0%</td>
+                <td>00:40:04</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>36 / 100</td>
+                <td class="mt-pct tier-low">36.0%</td>
+                <td>00:39:14</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>36 / 100</td>
+                <td class="mt-pct tier-low">36.0%</td>
+                <td>00:28:33</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>28 / 100</td>
+                <td class="mt-pct tier-low">28.0%</td>
+                <td>00:36:36</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:28:09</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:42:29</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:22:46</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:31:32</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:28:58</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="test-modal" id="modal-test-6">
+    <div class="modal-overlay-bg"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Test 6 — Full Results</h3>
+          <p class="modal-subtitle">Python · Sent 2026-06-30 · 30 of 52 finished</p>
+        </div>
+        <button class="modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" class="modal-search" placeholder="Search by email…" aria-label="Search candidates">
+        <span class="modal-count">52 candidates</span>
+      </div>
+      <div class="modal-body">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate Email</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Percentage</th>
+              <th>Duration</th>
+              <th>Tab Switches</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-email="prem005m@gmail.com">
+                <td class="mt-rank">1</td>
+                <td class="mt-email">prem005m@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>96 / 100</td>
+                <td class="mt-pct tier-high">96.0%</td>
+                <td>00:42:43</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamil01072007@gmail.com">
+                <td class="mt-rank">2</td>
+                <td class="mt-email">tamil01072007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>80 / 100</td>
+                <td class="mt-pct tier-high">80.0%</td>
+                <td>00:43:52</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ssshivaji18@gmail.com">
+                <td class="mt-rank">3</td>
+                <td class="mt-email">ssshivaji18@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>80 / 100</td>
+                <td class="mt-pct tier-high">80.0%</td>
+                <td>00:41:36</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sujithkumar0518@gmail.com">
+                <td class="mt-rank">4</td>
+                <td class="mt-email">sujithkumar0518@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>80 / 100</td>
+                <td class="mt-pct tier-high">80.0%</td>
+                <td>00:41:19</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="vishnuinfinite107@gmail.com">
+                <td class="mt-rank">5</td>
+                <td class="mt-email">vishnuinfinite107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>62 / 100</td>
+                <td class="mt-pct tier-high">62.0%</td>
+                <td>00:46:30</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="dhanasriram31@gmail.com">
+                <td class="mt-rank">6</td>
+                <td class="mt-email">dhanasriram31@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>42 / 100</td>
+                <td class="mt-pct tier-mid">42.0%</td>
+                <td>00:18:26</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="farzanakareem1107@gmail.com">
+                <td class="mt-rank">7</td>
+                <td class="mt-email">farzanakareem1107@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>32 / 100</td>
+                <td class="mt-pct tier-low">32.0%</td>
+                <td>00:39:42</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="ragulgobika@gmail.com">
+                <td class="mt-rank">8</td>
+                <td class="mt-email">ragulgobika@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>30 / 100</td>
+                <td class="mt-pct tier-low">30.0%</td>
+                <td>00:27:52</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="psandhiya314@gmail.com">
+                <td class="mt-rank">9</td>
+                <td class="mt-email">psandhiya314@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:36:54</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="manojklr2006@gmail.com">
+                <td class="mt-rank">10</td>
+                <td class="mt-email">manojklr2006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:25:50</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="arunarun13200012@gmail.com">
+                <td class="mt-rank">11</td>
+                <td class="mt-email">arunarun13200012@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>24 / 100</td>
+                <td class="mt-pct tier-low">24.0%</td>
+                <td>00:22:38</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="sasikumarp28122006@gmail.com">
+                <td class="mt-rank">12</td>
+                <td class="mt-email">sasikumarp28122006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>01:00:00</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="deepikasutha747@gmail.com">
+                <td class="mt-rank">13</td>
+                <td class="mt-email">deepikasutha747@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:42:07</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="beauty27006@gmail.com">
+                <td class="mt-rank">14</td>
+                <td class="mt-email">beauty27006@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:32:49</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="tamilarasuv423@gmail.com">
+                <td class="mt-rank">15</td>
+                <td class="mt-email">tamilarasuv423@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:25:48</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="krish321epsi@gmail.com">
+                <td class="mt-rank">16</td>
+                <td class="mt-email">krish321epsi@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>20 / 100</td>
+                <td class="mt-pct tier-crit">20.0%</td>
+                <td>00:17:38</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="lokesh.8637427067@gmail.com">
+                <td class="mt-rank">17</td>
+                <td class="mt-email">lokesh.8637427067@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:36:14</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="mranbu0124@gmail.com">
+                <td class="mt-rank">18</td>
+                <td class="mt-email">mranbu0124@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:21:34</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="aravindhvinayagam2007@gmail.com">
+                <td class="mt-rank">19</td>
+                <td class="mt-email">aravindhvinayagam2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:15:53</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="papabharath771@gmail.com">
+                <td class="mt-rank">20</td>
+                <td class="mt-email">papabharath771@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:16:03</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="jrathinam418@gmail.com">
+                <td class="mt-rank">21</td>
+                <td class="mt-email">jrathinam418@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:23:29</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="parthibanp2007@gmail.com">
+                <td class="mt-rank">22</td>
+                <td class="mt-email">parthibanp2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:17:58</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="keerthivasan98406@gmail.com">
+                <td class="mt-rank">23</td>
+                <td class="mt-email">keerthivasan98406@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>16 / 100</td>
+                <td class="mt-pct tier-crit">16.0%</td>
+                <td>00:17:21</td>
+                <td>3</td>
+              </tr>
+              <tr data-email="opaniesh691@gmail.com">
+                <td class="mt-rank">24</td>
+                <td class="mt-email">opaniesh691@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:31:25</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="chandruappu2007@gmail.com">
+                <td class="mt-rank">25</td>
+                <td class="mt-email">chandruappu2007@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:21:44</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="poovarasanthalaa@gmail.com">
+                <td class="mt-rank">26</td>
+                <td class="mt-email">poovarasanthalaa@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>12 / 100</td>
+                <td class="mt-pct tier-crit">12.0%</td>
+                <td>00:12:26</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="bharathkumard122@gmail.com">
+                <td class="mt-rank">27</td>
+                <td class="mt-email">bharathkumard122@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:24:21</td>
+                <td>1</td>
+              </tr>
+              <tr data-email="manojsundarraj90@gmail.com">
+                <td class="mt-rank">28</td>
+                <td class="mt-email">manojsundarraj90@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>8 / 100</td>
+                <td class="mt-pct tier-crit">8.0%</td>
+                <td>00:17:54</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="meykandanash@gmail.com">
+                <td class="mt-rank">29</td>
+                <td class="mt-email">meykandanash@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>4 / 100</td>
+                <td class="mt-pct tier-crit">4.0%</td>
+                <td>00:11:14</td>
+                <td>0</td>
+              </tr>
+              <tr data-email="a.v.anbukumaran010607@gmail.com">
+                <td class="mt-rank">30</td>
+                <td class="mt-email">a.v.anbukumaran010607@gmail.com</td>
+                <td><span class="status-pill status-pill-finished">Finished</span></td>
+                <td>0 / 100</td>
+                <td class="mt-pct tier-crit">0.0%</td>
+                <td>00:03:59</td>
+                <td>2</td>
+              </tr>
+              <tr data-email="maddyrohith45@gmail.com">
+                <td class="mt-rank">31</td>
+                <td class="mt-email">maddyrohith45@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="harinithiyagarajan7522@gmail.com">
+                <td class="mt-rank">32</td>
+                <td class="mt-email">harinithiyagarajan7522@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="narayanan.7669@gmail.com">
+                <td class="mt-rank">33</td>
+                <td class="mt-email">narayanan.7669@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="avanthiavan1975@gmail.com">
+                <td class="mt-rank">34</td>
+                <td class="mt-email">avanthiavan1975@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sedhur425@gmail.com">
+                <td class="mt-rank">35</td>
+                <td class="mt-email">sedhur425@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="ravichandar820@gmail.com">
+                <td class="mt-rank">36</td>
+                <td class="mt-email">ravichandar820@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="sheikabdullah1705@gmail.com">
+                <td class="mt-rank">37</td>
+                <td class="mt-email">sheikabdullah1705@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthana.r1428@gmail.com">
+                <td class="mt-rank">38</td>
+                <td class="mt-email">keerthana.r1428@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="keerthanavelu2010@gmail.com">
+                <td class="mt-rank">39</td>
+                <td class="mt-email">keerthanavelu2010@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="yasminesaburulla@gmail.com">
+                <td class="mt-rank">40</td>
+                <td class="mt-email">yasminesaburulla@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="saranjith580@gmail.com">
+                <td class="mt-rank">41</td>
+                <td class="mt-email">saranjith580@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="gjanani135@gmail.com">
+                <td class="mt-rank">42</td>
+                <td class="mt-email">gjanani135@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="subiksha2401@gmail.com">
+                <td class="mt-rank">43</td>
+                <td class="mt-email">subiksha2401@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="dvetrivel08@gmail.com">
+                <td class="mt-rank">44</td>
+                <td class="mt-email">dvetrivel08@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="shariamuthu24@gmail.com">
+                <td class="mt-rank">45</td>
+                <td class="mt-email">shariamuthu24@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="abiabima129@gmail.com">
+                <td class="mt-rank">46</td>
+                <td class="mt-email">abiabima129@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="mgtharika1@gmail.com">
+                <td class="mt-rank">47</td>
+                <td class="mt-email">mgtharika1@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="thalatamilmaranm@gmail.com">
+                <td class="mt-rank">48</td>
+                <td class="mt-email">thalatamilmaranm@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="danidon7333@gmail.com">
+                <td class="mt-rank">49</td>
+                <td class="mt-email">danidon7333@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="jaffarmalik2327@gmail.com">
+                <td class="mt-rank">50</td>
+                <td class="mt-email">jaffarmalik2327@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="davitraja05@gmail.com">
+                <td class="mt-rank">51</td>
+                <td class="mt-email">davitraja05@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr data-email="pvselvaack@gmail.com">
+                <td class="mt-rank">52</td>
+                <td class="mt-email">pvselvaack@gmail.com</td>
+                <td><span class="status-pill status-pill-pending">Not Started</span></td>
+                <td>—</td>
+                <td class="mt-pct ">—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- ══════════════════════════════════════ FOOTER ══════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg viewBox="0 0 32 32" fill="none" width="24" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="18" width="6" height="12" rx="2" fill="url(#fg1)"/>
+          <rect x="13" y="10" width="6" height="20" rx="2" fill="url(#fg2)"/>
+          <rect x="24" y="2" width="6" height="28" rx="2" fill="url(#fg3)"/>
+          <defs>
+            <linearGradient id="fg1" x1="5" y1="18" x2="5" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+            <linearGradient id="fg2" x1="16" y1="10" x2="16" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+            <linearGradient id="fg3" x1="27" y1="2" x2="27" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+          </defs>
+        </svg>
+        <span>FacePrepCampus × Takshashila University, Villupuram</span>
+      </div>
+      <p class="footer-copy">© 2026 FacePrepCampus Analytics. Takshashila University, Villupuram.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
